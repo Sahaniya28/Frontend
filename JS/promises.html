@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Promises in javaScript</h1>
+    <ul id="userslist"></ul>
+    <script>
+        let promise = new Promise((resolve, reject) => {
+    let success=true
+    if(success){
+        resolve("Data Received")
+    }else{
+        reject("error occurred")
+    }
+})
+promise
+.then(result=>console.log(result))
+.then(error=>console.log(error))
+// let response=fetch("https://dummyjson.com/products")
+// // console.log(response)
+// response
+// .then(result=>result.json())
+// .then(data=>console.log(data))
+// .catch(error=>console.log(error))
+//  async await fetch
+            let data=[]
+            let  productslist=document.getElementById("userslist")
+// console.log("start")
+async function getData(){
+    let response=await fetch("https://dummyjson.com/products")
+    // console.log(response)
+    response=await response.json()
+    console.log(response.products)
+     data=response.products
+             let title=data[0].title
+             console.log(title)
+             li=document.createElement("li")
+             li.innerText=title
+             productslist.appendChild(li)
+            
+}
+getData()
+// console.log("end")
+
+    </script>
+</body>
+</html>
+
+      
