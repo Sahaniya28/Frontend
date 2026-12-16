@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>JAVASCRIPT PRACTICE PROBLEMS</h1>
+    <script>
+        // Topic: Data Types, === vs ==, Coercion & Operators
+ // 1. Declare let a = 30 and let b = "30". Log the result of a === b.
+//  let a=30
+//  let b="30"
+//  result=a===b
+//  console.log(result)
+
+// 2. Using the same variables (a = 30, b = "30"), log the result of a == b.
+// let a=30
+// let b="30"
+// result= a==b
+// console.log(result)
+
+// 3. Compare number 0 and boolean false using === and log the result.
+// let a=0
+// let b=false
+// c=a===b
+// console.log(c)
+
+// 4. Compare number 0 and boolean false using == and log the result.
+// let num=0
+// let boolean=false
+// result=a1==b2
+// console.log(result)
+
+// 5. Compare number 1 and boolean true using === and log the result.
+// let num=1
+// let boolean=true
+// result=num === boolean
+// console.log(result)
+
+// 6. Compare number 1 and boolean true using == and log the result.
+// let num =1
+// let boolean=true
+// result=num==boolean
+// console.log(result)
+
+// 7. Compare empty string "" and number 0 using === and log the result.
+// let a=""
+// let n=0
+// result=a===n
+// console.log(result)
+
+// 8. Compare empty string "" and number 0 using == and log the result.
+// let a=""
+// let n=0
+// result=a==n
+// console.log(result)
+
+// 9. Compare null and undefined using === and log the result.
+// let a=null
+// let b=undefined
+// let c=a===b
+// console.log(c)
+
+// 10. Compare null and undefined using == and log the result.
+// let a = null
+// let b = undefined
+// let c = a==b
+// console.log(c)
+
+// 11. Compare string "0" and boolean false using == and log the result.
+// let a = "0"
+// let b = false
+// let c = a==b
+// console.log(c)
+
+// 12. Check strict inequality (!==) between 50 and "50" and log the result.
+// let a=50
+//     b="50"
+// c=a!==b
+// console.log(c)    
+
+// 13. Check loose inequality (!=) between 50 and "50" and log the result.
+// let a=50
+//     b="50"
+// c=a!=b
+// console.log(c)
+
+
+// 14. Check if NaN === NaN and also log Number.isNaN(NaN).
+// let a=NaN
+//     b=NaN
+// console.log(a===b)
+// console.log(Number .isNaN(NaN))    
+
+
+// 15. Log the typeof for each of these: 30, "30", true, undefined, and null.
+// let a=30
+//     b="30"
+//     c=true
+//     d=undefined
+//     e=null
+// console.log(typeof 30)       
+// console.log(typeof "30")      
+// console.log(typeof true)    
+// console.log(typeof undefined) 
+// console.log(typeof null)
+
+
+// 16. Store 25 + "25" in a variable and log both its value and typeof.
+// let result = 25 + "25"
+// console.log(result)
+// console.log(typeof result)
+
+// 17. Store "50" - 20 in a variable and log both its value and typeof.
+// let result = "50"-20
+// console.log(result)
+// console.log(typeof result)
+
+// 18. Store "6" * "7" in a variable and log both its value and typeof.
+// let result = "6"*"7"
+// console.log(result)
+// console.log(typeof result)
+// 19. Evaluate and log 10 + 20 + "30" and compare it with "30" + 10 + 20.
+// let a= 10 + 20 +"30"
+// let b="30"+10 +20
+// console.log(a)
+// console.log(b)
+// console.log(a===b)
+
+
+// 20. Convert string "99" into a number using Number("99") and verify with === 99.
+// let a = Number("99");
+// let b = 99
+// console.log(a===b)
+
+
+// 21. Convert number 123 into a string using String(123) and check its typeof.
+// let a = String(123)
+// console.log(typeof a)
+
+// 22. Write a function strictCompare(x, y) that returns true only if both value and type match.
+// function strictCompare(x, y){
+// return x===y
+// }
+// console.log(strictCompare(30, "30"))
+// console.log(strictCompare(30, 30))
+
+// 23. Write a function checkEquality(a, b) that returns:
+//     - "Strict Match" if a === b
+//     - "Loose Match" if a == b
+//     - "Not Equal" otherwise
+// function checkEquality(a, b) {
+//     if (a === b) {
+//         return "Strict Match"
+//     } else if (a == b) {
+//         return "Loose Match"
+//     } else {
+//         return "Not Equal"
+//     }
+// }
+// console.log(checkEquality(30, 30))
+// console.log(checkEquality(30, "30"))
+// console.log(checkEquality(30, 80))
+
+// 24. Write a function isTruthy(val) that returns "Truthy" if Boolean(val) is true, else "Falsy".
+// function isTruthy(val){
+//     if (Boolean(val)){
+//         return "Truthy"
+//     }else{
+//         return "Falsy"
+//     }
+
+// }
+// console.log(isTruthy(0))
+// console.log(isTruthy("0"))
+// console.log(isTruthy(""))
+
+
+// 25. Write a function verifyPin(savedPin, enteredPin) using === so 1234 and "1234" return false.
+function verifyPin(savedPin, enteredPin){
+    return savedPin===enteredPin
+}
+console.log(verifyPin(1234, "1234"))
+console.log(verifyPin(1234, 1234))
+    </script>
+</body>
+</html>
