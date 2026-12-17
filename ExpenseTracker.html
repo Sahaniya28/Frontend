@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <style>
+    <title>Expense Tracker</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous"> -->
+<!-- <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script> -->
+ <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- <style>
         *{
             margin: 0;
             padding: 0;
@@ -87,92 +88,91 @@
           background-color: rgb(39, 101, 155);
         }
         
-    </style>
+     </style>  -->
 </head>
-<body>
-    <div class="main-container">
-        <div class="header">
-            <h1>Expense Tracker</h1>
+<body class="m-0 p-0">
+    <div class="min-h-screen">
+        <div class="h-[50px] bg-pink-300 flex justify-center items-center">
+            <h1 class="text-2xl font-bold">Expense Tracker</h1>
+        </div>
+    
 
+        <div class="m-5 min-h-[120px] rounded-lg shadow-[0px_0px_10px_black] flex flex-wrap justify-center items-center gap-[30px] p-10 bg-pink-300">
+            <div class="h-20 flex items-center">
+                <input type="date" class="h-10 px-3 rounded border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400" id="date-input">
+            </div>
+            <div class="h-20 flex items-center">
+                <input type="number" class="h-10 px-3 rounded border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Enter the Amount" id="amount-input">
+            </div>
+            <div class="h-20 flex items-center" id="tr">
+                <select id="select-tr" class="tr-type w-[300px] h-10 px-3 rounded border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <option value="">Select Transaction Type</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+            <div class="flex items-center">
+                <button onclick="addRow()" class="border-none w-[50px] h-[50px] rounded-full bg-[lightblue] transition-all duration-500 hover:bg-[rgb(39,101,155)] hover:text-white flex items-center justify-center cursor-pointer">
+                    <h4 class="text-2xl font-bold leading-none">+</h4>
+                </button>
+            </div>
         </div>
 
-        <div class="inputs-container">
-            <div class="input-group">
-  
-  <input type="date" class="form-control" placeholder="" aria-label="Username" aria-describedby="basic-addon1" id="date-input">
-</div>
-<div class="input-group">
-  
-  <input type="number" class="form-control" placeholder="Enter the Amount" aria-label="Username" aria-describedby="basic-addon1" id="amount-input">
-</div>
-<div class="input-group" id="tr">
-  
-  <select id="select-tr" name="" id="" class="tr-type">
-    <option value="">Select Transaction Type</option>
-    <option  value="income">Income</option>
-    <option  value="expense">expense</option>
+        <div class="min-h-[150px] m-5 flex flex-wrap justify-between gap-4 p-5">
+            <!-- Total Income -->
+            <div class="w-[320px] p-5 bg-pink-300 shadow-[0px_0px_10px_black] rounded">
+                <div>
+                    <h4 class="text-xl font-semibold mb-2">Total Income</h4>
+                    <h3 class="text-2xl font-bold flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+                            <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+                        </svg>
+                        <span id="ti">0</span>
+                    </h3>
+                </div>
+            </div>
 
-  </select>
-</div>
-<div class="addbtn-container">
-  <button onclick="addRow()" class="addbtn">
-    <h4>+</h4>
-  </button>
-  
+            <!-- Total Expense -->
+            <div class="w-[320px] p-5 bg-pink-300 shadow-[0px_0px_10px_black] rounded">
+                <div>
+                    <h4 class="text-xl font-semibold mb-2">Total Expense</h4>
+                    <h3 class="text-2xl font-bold flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+                            <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+                        </svg>
+                        <span id="te">0</span>
+                    </h3>
+                </div>
+            </div>
 
-</div>
-
+            <!-- Total Balance -->
+            <div class="w-[320px] p-5 bg-pink-300 shadow-[0px_0px_10px_black] rounded">
+                <div>
+                    <h4 class="text-xl font-semibold mb-2">Total Balance</h4>
+                    <h3 class="text-2xl font-bold flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+                            <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+                        </svg>
+                        <span id="tb">0</span>
+                    </h3>
+                </div>
+            </div>
         </div>
-<div class="cards">
-    <div class="card" style="width: 320px;">
-  <div class="card-body">
-    <h4 class="card-title">Total Income</h4>
-    
-    <h3 class="card-text" ><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
-  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
-</svg><span id="ti">0</span></h3>
-    
-  </div>
-</div>
-<div class="card" style="width: 320px;">
-  <div class="card-body">
-    <h4 class="card-title"> Total Expense</h4>
-    
-    <h3 class="card-text" ><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
-  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
-</svg><span id="te">0</span></h3>
-    
-  </div>
-</div>
-<div class="card" style="width: 320px;">
-  <div class="card-body">
-    <h4 class="card-title">Total Balance</h4>
-    
-    <h3 class="card-text" ><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
-  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
-</svg><span id="tb">0</span></h3>
-    
-  </div>
-</div>
-</div>
 
-
-<div class="tr-table-container">
-    <table id="tr-table" border="2">
-  
-    <thead>
-        <tr>
-            <th>Date</th>
-            <th>Amount</th>
-            <th>Transaction Type</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-  <tbody>
-    <!--row will be added dynamically-->
-
-  </tbody>
-</table>
+<div class="h-fit m-5 p-5">
+    <table id="tr-table" class="w-full bg-pink-300 border-2 border-black border-collapse">
+        <thead>
+            <tr>
+                <th class="border border-black p-2 text-center">Date</th>
+                <th class="border border-black p-2 text-center">Amount</th>
+                <th class="border border-black p-2 text-center">Transaction Type</th>
+                <th class="border border-black p-2 text-center">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!--row will be added dynamically-->
+        </tbody>
+    </table>
 </div>
     </div>
 
@@ -181,7 +181,7 @@
     
 
 
-    </div>
+   
     <script>
         let transactionTable=document.getElementById("tr-table")
 
@@ -190,23 +190,33 @@
           let amountInput=document.getElementById("amount-input").value
           let transactionType=document.getElementsByClassName("tr-type")
 
+          if (!dateInput || !amountInput || parseInt(amountInput) <= 0 || !transactionType[0].value) {
+            alert("Please enter a valid date, amount, and transaction type.");
+          return;
+          }
+
           console.log(transactionType[0].value)
 
           let row=document.createElement("tr")
 
           let dateCell=document.createElement("td")
           dateCell.innerText=dateInput
+          dateCell.className="border border-black p-2 text-center"
 
           let amountCell=document.createElement("td")
           amountCell.innerText=amountInput
+          amountCell.className="border border-black p-2 text-center"
 
           let trCell=document.createElement("td")
           trCell.innerText=transactionType[0].value
+          trCell.className="border border-black p-2 text-center"
 
-          let actionCell=document.createElement("td") 
+          let actionCell=document.createElement("td")
+          actionCell.className="border border-black p-2 text-center"
           let deleteBtn=document.createElement("button")
           deleteBtn.innerText="Delete"
-          deleteBtn.onclick=()=>deleteRow(row)
+          deleteBtn.className="bg-red-500 hover:bg-red-700 text-white px-3 py-1 rounded cursor-pointer transition"
+          deleteBtn.onclick = () => deleteRow(row, amountInput, transactionType[0].value);
           actionCell.appendChild(deleteBtn)
 
           row.appendChild(dateCell)
@@ -257,11 +267,23 @@
 
         }
 
-        function deleteRow(row){
-          console.log("deleterow called")
+        function deleteRow(row, amount, type) {
+    let totalIncomeEl = document.getElementById("ti")
+    let totalExpenseEl = document.getElementById("te")
+    let totalBalanceEl = document.getElementById("tb")
 
-          row.remove()
-        }
+    let value = parseInt(amount)
+
+    if (type === "income") {
+        totalIncomeEl.innerText = parseInt(totalIncomeEl.innerText) - value
+        totalBalanceEl.innerText = parseInt(totalBalanceEl.innerText) - value
+    } else if (type === "expense") {
+        totalExpenseEl.innerText = parseInt(totalExpenseEl.innerText) - value
+        totalBalanceEl.innerText = parseInt(totalBalanceEl.innerText) + value
+    }
+
+    row.remove()
+}
 
 
 
